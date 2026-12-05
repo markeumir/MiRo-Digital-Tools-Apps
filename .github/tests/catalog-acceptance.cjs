@@ -47,6 +47,17 @@ async function localTests(browser){
   for(let i=0;i<2;i++){
    const card=p.locator('#appGrid .card').nth(i);
    check(w+' '+names[i]+' launch href',await card.locator('a.btn.ext').first().getAttribute('href')===launches[i]);
+   const shot=card.locator('[data-shot]');
+   await shot.scrollIntoViewIfNeeded();
+   await shot.evaluate(el=>el.decode());
+   check(w+' '+names[i]+' screenshot asset',await shot.evaluate(el=>el.complete&&el.naturalWidth>0));
+   check(w+' '+names[i]+' screenshot caption',(await card.innerText()).includes('isolated offline preview'));
+   if(w===390){
+    await shot.click();
+    check(names[i]+' lightbox open',await p.locator('#lightbox.show').count()===1);
+    await p.keyboard.press('Escape');
+    check(names[i]+' lightbox close',await p.locator('#lightbox.show').count()===0);
+   }
    const links=await card.locator('.links a').evaluateAll(a=>a.map(x=>[x.getAttribute('href'),x.getAttribute('rel')]));
    check(w+' '+names[i]+' all four docs',links.length===4&&links.every(x=>x[1]==='noopener')&&links.some(x=>x[0]==='privacy/'+docs[i]+'.html#delete-data')&&links.some(x=>x[0]==='guides/'+docs[i]+'.html#user-guide'));
    for(const [path,id] of [['privacy/'+docs[i]+'.html','delete-data'],['guides/'+docs[i]+'.html','user-guide']]){
@@ -60,7 +71,7 @@ async function localTests(browser){
    }
   }
   if(w===390){
-    let shot=p.locator('[data-shot]').first();
+    let shot=p.locator('#appGrid .card:nth-child(n+3) [data-shot]').first();
     await shot.scrollIntoViewIfNeeded();
     await shot.click();
     check('legacy screenshot lightbox open',await p.locator('#lightbox.show').count()===1);
@@ -72,10 +83,13 @@ async function localTests(browser){
  }
 }
 async function publicTests(browser){
+ const failures=[];
  for(let i=0;i<2;i++){
   const c=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
   const p=await c.newPage();
+  try {
   let res=await p.goto(launches[i],{waitUntil:'domcontentloaded',timeout:30000});
+  console.log('PUBLIC_RESPONSE '+names[i]+' '+(res?res.status():'none')+' '+p.url());
   check(names[i]+' public HTTPS response',res&&res.ok()&&p.url().startsWith('https://'));
   if(i===0){
    check('MyTrip exact public build',await p.locator('meta[name="mytrip-build"]').getAttribute('content')==='1.1.3-rc1');
@@ -91,7 +105,8 @@ async function publicTests(browser){
    check('GTA v1.9 title and module menu',/v1\.9/i.test(await p.title())&&await p.locator('#moduleMenu').isVisible());
    check('GTA initial dashboard',await p.locator('#activeModuleLabel').textContent()==='Dashboard')
   }
-  await c.close()
+  }catch(e){failures.push(names[i]+': '+e.message);console.error('PUBLIC_FAIL '+names[i]+' '+e.message)}finally{await c.close()}
  }
+ if(failures.length)throw Error(failures.join('; '));
 }
 (async()=>{let b=await chromium.launch({headless:true});try{await localTests(b);console.log('LOCAL_BROWSER_PASS '+count);await publicTests(b);console.log('TOTAL_PASS '+count)}finally{await b.close()}})().catch(e=>{console.error('ACCEPTANCE_FAIL '+e.message);process.exit(1)});

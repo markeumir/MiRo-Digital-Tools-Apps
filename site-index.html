@@ -496,6 +496,8 @@ const NEW_PROJECTS = [
     "name": "MiRo MyTrip",
     "webApp": true,
     "icon": "https://mytrip.markeumir.xyz/icon-96.png",
+    "screenshots": ["assets/miro-mytrip-v113-screenshot.webp"],
+    "screenshotNote": "Released app UI · isolated offline preview",
     "artwork": "https://mytrip.markeumir.xyz/landscape-splash.webp",
     "accent": "#22b8cf",
     "accent2": "#7ee9bc",
@@ -522,6 +524,8 @@ const NEW_PROJECTS = [
     "name": "MiRo GTA 6 Special Edition",
     "webApp": true,
     "icon": "https://gta6.markeumir.xyz/icon-192.png",
+    "screenshots": ["assets/miro-gta6-v19-screenshot.webp"],
+    "screenshotNote": "Released app UI · isolated offline preview",
     "accent": "#b277ff",
     "accent2": "#ff6bd6",
     "version": "v1.9 · PWA · Gaming Companion",
@@ -941,6 +945,7 @@ APPS.forEach(app=>{
   let shotsBlock = (app.screenshots && app.screenshots.length)
     ? `<div class="shots">`+app.screenshots.map(s=>`<img src="${s}" alt="${app.name} screenshot" loading="lazy" data-shot>`).join("")+`</div>`
     : "";
+  if (shotsBlock && app.screenshotNote) shotsBlock += `<p class="dlnote">${SVG.info}<span>${app.screenshotNote}</span></p>`;
 
   card.dataset.name = ((app.name||"")+" "+(app.searchKeywords||"")).trim().toLowerCase();
   card.dataset.web = app.webApp ? "1" : "0";
