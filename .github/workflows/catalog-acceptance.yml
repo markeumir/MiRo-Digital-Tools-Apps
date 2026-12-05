@@ -1,0 +1,41 @@
+name: Catalogue candidate acceptance
+on:
+  push:
+    branches:
+      - mdtw-cat-001-web-apps
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/mdtw-cat-001-web-apps'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify preserved files and ZIP integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          git archive --format=zip --output="$RUNNER_TEMP/mdtw-baseline.zip" 0fa0879c444f3416cd35930240353318829e0ce2
+          git archive --format=zip --output="$RUNNER_TEMP/mdtw-candidate.zip" HEAD
+          unzip -tq "$RUNNER_TEMP/mdtw-baseline.zip"
+          unzip -tq "$RUNNER_TEMP/mdtw-candidate.zip"
+          sha256sum "$RUNNER_TEMP/mdtw-baseline.zip" "$RUNNER_TEMP/mdtw-candidate.zip"
+          git diff --name-only 0fa0879c444f3416cd35930240353318829e0ce2 HEAD
+      - name: Install browser QA dependency
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.51.1
+          npx playwright install chromium
+      - name: Exact candidate browser and public launch tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/mdtw-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/site-index.html -o /dev/null && break; sleep 1; done
+          node .github/tests/catalog-acceptance.cjs
