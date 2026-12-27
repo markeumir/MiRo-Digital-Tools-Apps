@@ -67,6 +67,24 @@ footer{border-top:1px solid var(--border);background:var(--header);padding:26px 
 @media(max-width:850px){.layout{grid-template-columns:1fr;gap:16px}.contents{position:static;max-height:none;padding:17px}.contents ol{columns:2;column-gap:13px}.contents li{break-inside:avoid}.contents a{font-size:.91rem;min-height:40px}}
 @media(max-width:560px){.topbar{align-items:flex-start;min-height:0}.brand{font-size:1rem}.brand img{width:44px;height:44px}.actions{width:100%;gap:8px}.hero{margin:16px 0;padding:24px 20px;border-radius:18px}.hero-inner{grid-template-columns:1fr;gap:20px}.hero-logo{width:74px;grid-row:1;border-radius:17px;box-shadow:0 0 0 5px #90dff716}.eyebrow{font-size:.72rem}.meta{display:grid;gap:5px;font-size:.87rem}.article{border-radius:15px}.contents ol{columns:1}.contents a{min-height:44px}.article section:last-child{padding:17px}.foot{display:grid;gap:12px}}
 @media print{header,.skip,footer,.contents,.hero-logo,.eyebrow{display:none!important}.wrap{max-width:none;padding:0}.hero,.article{color:#000;background:#fff;box-shadow:none;border:0;padding:0}.hero::before,.hero::after{display:none}.layout{display:block}.article h2,.meta,.meta time,h1 span,a{color:#222}.article section{break-inside:avoid}.article section:last-child{background:#fff;border:0;padding:0}}
+/* Section 18 contact details */
+.contact-identity{display:grid;gap:2px;margin:0 0 17px}
+.contact-identity strong{font-size:1.15rem;letter-spacing:-.02em;color:var(--text)}
+.contact-identity span{color:var(--muted)}
+.residence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.residence{display:flex;align-items:flex-start;gap:10px;padding:13px;border:1px solid var(--border);border-radius:11px;background:var(--panel)}
+.country-flag{font-size:1.65rem;line-height:1.2;flex:none}
+.residence>div{min-width:0}
+.contact-label{display:block;color:var(--muted);font-size:.77rem;line-height:1.4;font-weight:650;margin-bottom:4px}
+.contact-detail{display:block;font-size:.95rem;line-height:1.45;font-weight:600;overflow-wrap:anywhere}
+.contact-links{display:grid;gap:12px;margin:0 0 17px}
+.contact-links>div{display:grid;grid-template-columns:68px minmax(0,1fr);gap:8px;align-items:baseline}
+.contact-links dt{color:var(--muted);font-weight:650;font-size:.85rem}
+.contact-links dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.contact-links a{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.email-separator{color:var(--muted)}
+@media(max-width:620px){.residence-grid{grid-template-columns:1fr}.contact-links>div{grid-template-columns:1fr;gap:2px}.contact-links dd a{display:block;width:fit-content}.email-separator{display:none}}
+@media print{.residence{background:#fff;border-color:#aaa}.contact-label,.contact-links dt,.contact-identity span{color:#333}}
 </style>
 </head>
 <body>
@@ -101,7 +119,12 @@ footer{border-top:1px solid var(--border);background:var(--header);padding:26px 
 <section aria-labelledby="section-15"><h2 id="section-15">15. Suspension and termination</h2><p>We may suspend or terminate your access to an app or feature if you materially breach these Terms, misuse the app, create a security or legal risk, or where required by law or Google Play policy.</p><p>You may stop using an app at any time by uninstalling it. Termination does not affect rights or obligations that accrued before termination, including payment obligations and mandatory consumer rights.</p></section>
 <section aria-labelledby="section-16"><h2 id="section-16">16. Changes to these Terms</h2><p>We may update these Terms from time to time, for example to reflect app changes, legal requirements, or Google Play policy changes. The updated version will be posted at the Terms URL with a new effective date. Continued use of an app after the updated Terms take effect means you accept the updated Terms, subject to mandatory consumer law.</p></section>
 <section aria-labelledby="section-17"><h2 id="section-17">17. Governing law and disputes</h2><p>These Terms are governed by the laws of Germany, without affecting mandatory consumer-protection rights that apply in your country of residence.</p><p>If a dispute arises, please contact us first so we can try to resolve it informally. Consumers may also have rights to use courts or alternative dispute-resolution bodies available under applicable law.</p></section>
-<section aria-labelledby="section-18"><h2 id="section-18">18. Contact</h2><p>MiRo Digital Tools<br>Mark Eumir Turingan<br>Kassel, Germany<br>Email: <a href="mailto:myemail@markeumir.xyz">myemail@markeumir.xyz</a><br>Website: <a href="https://projects.markeumir.xyz">https://projects.markeumir.xyz</a></p><p>For Google Play trader/contact details, please also see the developer contact information shown on Google Play where required by law.</p></section>
+<section aria-labelledby="section-18"><h2 id="section-18">18. Contact</h2><div class="contact-identity"><strong>MiRo Digital Tools</strong><span>Mark Eumir Turingan</span></div>
+<div class="residence-grid">
+  <div class="residence"><span class="country-flag" aria-hidden="true">🇵🇭</span><div><span class="contact-label">Home Country Residence:</span><span class="contact-detail">General Trias City, Cavite, Philippines</span></div></div>
+  <div class="residence"><span class="country-flag" aria-hidden="true">🇩🇪</span><div><span class="contact-label">Other Residence:</span><span class="contact-detail">Kassel City, Hessen, Germany</span></div></div>
+</div>
+<dl class="contact-links"><div><dt>Email:</dt><dd><a href="mailto:markeumir.turingan@gmail.com">markeumir.turingan@gmail.com</a><span class="email-separator" aria-hidden="true"> / </span><a href="mailto:myemail@markeumir.xyz">myemail@markeumir.xyz</a></dd></div><div><dt>Website:</dt><dd><a href="https://projects.markeumir.xyz">https://projects.markeumir.xyz</a></dd></div></dl><p>For Google Play trader/contact details, please also see the developer contact information shown on Google Play where required by law.</p></section>
 
 </article></div>
 </main></div>
